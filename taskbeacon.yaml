@@ -1,0 +1,22 @@
+id: H000044
+slug: tapping-synchronization-task
+title: Tapping Synchronization Task
+acquisition: behavior
+variant: html
+cognitive_domain:
+  - sensorimotor-synchronization
+  - beat-production
+  - auditory-motor-timing
+  - rhythm-perception
+maturity: draft
+version:
+  release_tag: v0.1.0-dev
+contracts:
+  taps: v0.2.0
+evidence:
+  - references/alignment-matrix.md
+  - references/validation-checklist.md
+maintainer: []
+runtime:
+  profile: web
+short_description: Browser companion for the tapping synchronization task, preserving practice/test tempo scheduling, sync and continuation tapping windows, and timing summary fields.
