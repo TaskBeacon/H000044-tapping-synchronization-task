@@ -43,10 +43,20 @@ function collectTapTimes(snapshot: TrialSnapshot, prefix: string, beatTimes: num
   const taps: number[] = [];
   for (let index = 0; index < beatTimes.length; index += 1) {
     const unit = snapshot.units[beatLabel(prefix, index)];
-    if (!unit || unit.hit !== true) {
+    if (!unit) {
       continue;
     }
-    const rt = typeof unit.rt === "number" && Number.isFinite(unit.rt) ? unit.rt : null;
+    const responseTimes = Array.isArray(unit.response_times) ? unit.response_times : [];
+    if (responseTimes.length > 0) {
+      for (const value of responseTimes) {
+        const rt = typeof value === "number" && Number.isFinite(value) ? value : null;
+        if (rt != null) {
+          taps.push(Number((beatTimes[index] + rt).toFixed(6)));
+        }
+      }
+      continue;
+    }
+    const rt = unit.hit === true && typeof unit.rt === "number" && Number.isFinite(unit.rt) ? unit.rt : null;
     if (rt != null) {
       taps.push(Number((beatTimes[index] + rt).toFixed(6)));
     }
@@ -149,7 +159,8 @@ function addTappingBeats(options: {
       keys: [options.plan.tap_key],
       duration: tempoS,
       correct_keys: [options.plan.tap_key],
-      terminate_on_response: false
+      terminate_on_response: false,
+      count_responses: true
     });
   }
 }
